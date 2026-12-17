@@ -1235,3 +1235,219 @@ h1 span {
 .progress-panel h3 {
   font-size: 18px;
   margin: 1
+
+root {
+  --cl-accent: #8b5cf6;
+  --cl-blue: #38bdf8;
+  --cl-bg: #0b1120;
+  --cl-panel: #151f35;
+  --cl-border: rgba(148, 163, 184, 0.2);
+  --cl-text: #e5eaf5;
+}
+
+body {
+  scroll-behavior: smooth;
+}
+
+button {
+  cursor: pointer;
+  transition: transform .2s ease, background .2s ease,
+              border-color .2s ease, box-shadow .2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+}
+
+.primary-button,
+.secondary-button {
+  border-radius: 10px;
+  padding: 11px 17px;
+  font-weight: 600;
+  transition: all .2s ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #7c3aed, #2563eb);
+  color: white;
+  border: 1px solid transparent;
+  box-shadow: 0 5px 18px rgba(124, 58, 237, .2);
+}
+
+.primary-button:hover {
+  box-shadow: 0 8px 25px rgba(124, 58, 237, .35);
+}
+
+.secondary-button {
+  background: rgba(148, 163, 184, .1);
+  color: var(--cl-text);
+  border: 1px solid var(--cl-border);
+}
+
+.small-button {
+  font-size: 13px;
+  padding: 9px 13px;
+}
+
+/* AI TUTOR */
+
+#tutor-response {
+  margin-top: 18px;
+  line-height: 1.7;
+}
+
+#tutor-response > div {
+  animation: clAppear .35s ease;
+}
+
+#tutor-response h3 {
+  color: #c4b5fd;
+  margin-bottom: 10px;
+}
+
+#tutor-response p {
+  color: var(--cl-text);
+}
+
+/* VIRTUAL LAB */
+
+.breadboard {
+  border: 1px solid rgba(96, 165, 250, .35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .2);
+  overflow: hidden;
+}
+
+#circuit-parts {
+  background: rgba(8, 15, 30, .5);
+}
+
+#circuit-parts button {
+  min-width: 100px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+
+#circuit-parts button:hover {
+  border-color: #a78bfa !important;
+}
+
+/* SIMULATION STATUS */
+
+#simulation-status {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 10px;
+  background: rgba(56, 189, 248, .08);
+  border: 1px solid rgba(56, 189, 248, .25);
+  color: #bae6fd;
+  line-height: 1.6;
+}
+
+/* CIRCUIT QUEST */
+
+#circuit-quest > div {
+  animation: clAppear .4s ease;
+}
+
+#circuit-quest button {
+  min-height: 42px;
+}
+
+#circuit-quest button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* COMPONENT EXPLORER */
+
+.component-card {
+  transition: transform .25s ease,
+              border-color .25s ease,
+              box-shadow .25s ease;
+}
+
+.component-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(139, 92, 246, .65);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, .2);
+}
+
+/* EXPERIMENTS */
+
+.experiment-item {
+  transition: all .2s ease;
+}
+
+.experiment-item:hover {
+  border-color: var(--cl-accent);
+  transform: translateX(4px);
+}
+
+/* LIGHT THEME */
+
+body[data-theme="light"] {
+  background: #f3f6ff;
+  color: #172033;
+}
+
+body[data-theme="light"] #circuit-parts {
+  background: #e2e8f0;
+}
+
+body[data-theme="light"] #simulation-status {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+/* ANIMATIONS */
+
+@keyframes clAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .breadboard {
+    padding: 12px !important;
+  }
+
+  #circuit-parts {
+    gap: 7px;
+  }
+
+  #circuit-parts button {
+    min-width: 85px;
+    font-size: 12px;
+    padding: 9px;
+  }
+
+  #circuit-quest {
+    padding: 12px;
+  }
+
+  .primary-button,
+  .secondary-button {
+    max-width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:
